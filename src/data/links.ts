@@ -1,5 +1,4 @@
 export const LINKS = {
-  RESUME:
-    "https://docs.google.com/document/d/1jVX1D--iSqTOtFp_wR7tGbtvLeZIu9AAiQSf3bc0-fY/edit?usp=sharing",
+  RESUME: "/_static/Ghassen_Moalla_Resume.pdf",
   LINKEDIN: "https://www.linkedin.com/in/ghassenmoalla",
 };
