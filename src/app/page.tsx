@@ -76,6 +76,35 @@ export default function Home() {
         >
           <source src="/_static/intro/intro.mp4" type="video/mp4" />
         </video>
+        <details className="mt-4 text-muted-foreground">
+          <summary className="w-fit cursor-pointer hover:text-foreground">
+            Read the video as text
+          </summary>
+          <div className="mt-3 max-w-[60ch] space-y-3 leading-relaxed">
+            <p>
+              Ghassen Moalla, DevOps &amp; Cloud Engineer. I build Azure
+              platforms and keep them running.
+            </p>
+            <p>
+              Results at Mantu: deployment time went from 4 h to 1 h 25 min,
+              incident recovery from 90 to 45 minutes, and Azure spend fell to
+              82% of what it was.
+            </p>
+            <p>
+              Secure ERP access for AI assistants: an MCP gateway sits between
+              the assistants and the ERP. It is built and run on Azure, with
+              single sign-on, and no ERP credentials are shared with the AI.
+            </p>
+            <p>
+              Production on Kubernetes: 30+ services migrated, 99.9% SLA
+              achieved, 6 teams supported.
+            </p>
+            <p>
+              Certifications: Microsoft AZ-400 and AZ-104, HashiCorp Terraform
+              Associate, and Google Cloud Associate Cloud Engineer.
+            </p>
+          </div>
+        </details>
       </Section>
 
       <Section title="Results at Mantu">
