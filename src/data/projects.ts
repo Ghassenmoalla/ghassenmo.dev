@@ -7,6 +7,8 @@ export type Project = {
   flow: string[];
   /** Index of the step this project built. */
   focus: number;
+  /** Public address where visitors can use the project. */
+  demo?: string;
   repo?: string;
   featured?: boolean;
 };
@@ -30,6 +32,17 @@ export const PROJECTS: Project[] = [
     tags: ["AKS", "Helm", "Argo CD", "Docker"],
     flow: ["Git repository", "Argo CD", "AKS cluster"],
     focus: 1,
+    featured: true,
+  },
+  {
+    slug: "terraform-code-generator",
+    title: "A Terraform generator for every Azure resource",
+    description:
+      "Fill in a form and get Terraform code for any of the 1,130 resource types in the azurerm provider.",
+    tags: ["Terraform", "Azure", "JavaScript", "GitHub Actions"],
+    flow: ["Provider schema", "Generator", "main.tf"],
+    focus: 1,
+    demo: "https://terraform-code-generator.vercel.app",
     featured: true,
   },
   {

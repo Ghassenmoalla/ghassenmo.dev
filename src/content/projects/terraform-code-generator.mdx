@@ -1,0 +1,40 @@
+---
+title: "A Terraform generator for every Azure resource"
+description: "Fill in a form and get Terraform code for any of the 1,130 resource types in the azurerm provider."
+---
+
+## The problem
+
+Starting a Terraform file for an Azure resource you don't use often means going back and forth with the documentation: which arguments are required, which ones are blocks, and which value from another resource goes where.
+
+## What I built
+
+A web page where you pick a resource, fill in its fields and copy the code.
+
+I didn't write a form for each resource. Terraform can export the schema of a provider, with every argument, its type and whether it's required. The build turns that export into one small file per resource type, and the page builds its form from that.
+
+Resources can refer to each other. If your configuration has one resource group, a new web app uses its name and location. Required passwords come from sensitive variables, so they never appear in the code:
+
+```hcl
+resource "azurerm_mssql_server" "main" {
+  name                         = "sql-demo"
+  resource_group_name          = azurerm_resource_group.main.name
+  location                     = azurerm_resource_group.main.location
+  version                      = "12.0"
+  administrator_login          = "sqladmin"
+  administrator_login_password = var.main_administrator_login_password
+  minimum_tls_version          = "1.2"
+}
+```
+
+Everything runs in the browser, so there's no server to maintain and nothing you type leaves your computer.
+
+## How I know the code is right
+
+The tests generate code for all 1,130 resource types and check it with the real `terraform fmt` and `terraform validate`. That caught mistakes I would have missed by hand, such as a provider schema that was older than the version it claimed to be.
+
+A GitHub Actions workflow is set up to fetch the newest provider every week, run the same tests, and open a pull request when something changes.
+
+## What it can't do
+
+The schema doesn't describe rules between fields, such as "set one of these two". 121 resource types have a rule like that, so `terraform plan` still has the last word.

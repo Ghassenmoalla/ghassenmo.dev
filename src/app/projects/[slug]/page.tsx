@@ -39,6 +39,18 @@ export default async function ProjectPage({ params }: Props) {
         <p className="mt-4 text-base text-foreground">
           {project.tags.join(", ")}
         </p>
+        {project.demo && (
+          <p className="mt-4 text-base">
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              Open the live version
+            </a>
+          </p>
+        )}
         {project.repo && (
           <p className="mt-4 text-base">
             <a href={project.repo} className="link">
