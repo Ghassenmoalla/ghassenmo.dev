@@ -69,6 +69,16 @@ export default function Home() {
              improving deployment efficiency and reliability.
           </p>
           <p>
+            I&apos;m a{" "}
+            <Link
+              href="/certifications"
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors"
+            >
+              Microsoft Certified DevOps Engineer Expert (AZ-400)
+            </Link>
+            .
+          </p>
+          <p>
             If you have an exciting project or role that aligns with my
             expertise, please reach out at{" "}
             <a
@@ -95,6 +105,19 @@ export default function Home() {
             </Link>
           </Button>
         </div>
+
+        <video
+          controls
+          playsInline
+          preload="none"
+          poster="/_static/intro/poster.png"
+          width={1920}
+          height={1080}
+          aria-label="40-second introduction to Ghassen Moalla's work, told with on-screen text and music"
+          className="aspect-video h-auto w-full rounded-lg border"
+        >
+          <source src="/_static/intro/intro.mp4" type="video/mp4" />
+        </video>
       </section>
 
       <Separator />
