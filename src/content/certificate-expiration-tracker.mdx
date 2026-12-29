@@ -1,25 +1,23 @@
 ---
 title: "Building a Certificate Expiration Tracker with Ansible"
 summary: "Automate SSL certificate monitoring on Windows servers using Ansible and community.windows collection. Track expiration dates, generate reports, and integrate with monitoring pipelines."
-type: project
-category: 'project'
-publishedAt: '2025-10-27'
-image: '/_static/blogs/certificate-expiration-tracker/banner.png'
+category: "project"
+publishedAt: "2025-10-27"
 ---
-
-# Certificate Expiration Tracker: Automated SSL Monitoring with Ansible
 
 Managing SSL certificates across multiple Windows servers can be challenging, especially in large enterprise environments. In this guide, I'll show you how to build an automated certificate expiration tracker using Ansible that helps prevent unexpected certificate expirations and potential service disruptions.
 
 ## Project Overview
 
 The Certificate Expiration Tracker is an Ansible playbook designed to:
+
 - Automatically scan Windows servers for SSL certificates
 - Identify expired and soon-to-expire certificates
 - Generate detailed reports for monitoring and compliance
 - Integrate with existing monitoring pipelines
 
 ### Technology Stack
+
 - Ansible
 - community.windows collection
 - Windows Server
@@ -55,12 +53,12 @@ Here's the complete Ansible playbook that implements the certificate tracking fu
             }]
           }}
       loop: "{{ my_certs.certificates }}"
-      when: 
+      when:
         - my_certs is defined
         - my_certs.certificates is defined
         - (item.valid_to_iso8601 | to_datetime(format='%Y-%m-%dT%H:%M:%SZ')).timestamp() <= (now().timestamp())
       loop_control:
-        label: "{{ item.issued_to }} - {{ item.valid_to_iso8601 }} - {{ item.thumbprint }}"      
+        label: "{{ item.issued_to }} - {{ item.valid_to_iso8601 }} - {{ item.thumbprint }}"
 
     - name: Identify Certificates Expiring Shortly (Within Two Weeks)
       ansible.builtin.set_fact:
@@ -97,6 +95,7 @@ Here's the complete Ansible playbook that implements the certificate tracking fu
 ## Key Features Explained
 
 ### 1. Certificate Collection
+
 The playbook uses the `community.windows.win_certificate_info` module to collect certificate information from the Windows "Personal" certificate store:
 
 ```yaml
@@ -107,17 +106,22 @@ The playbook uses the `community.windows.win_certificate_info` module to collect
 ```
 
 ### 2. Expiration Detection
+
 We use Jinja2 filters to identify:
+
 - **Expired certificates**: Certificates whose expiration date is in the past
 - **Soon-to-expire certificates**: Certificates expiring within the next two weeks
 
 The timestamp comparison is done using:
+
 ```yaml
 (item.valid_to_iso8601 | to_datetime(format='%Y-%m-%dT%H:%M:%SZ')).timestamp()
 ```
 
 ### 3. Report Generation
+
 The playbook generates two types of reports:
+
 - List of expired certificates with their details
 - List of certificates nearing expiration with days remaining
 
@@ -130,6 +134,7 @@ This playbook can be integrated into your monitoring pipeline in several ways:
 3. **Monitoring Integration**: Export results to monitoring systems
 
 Example cron schedule:
+
 ```bash
 0 8 * * * ansible-playbook certificate_tracker.yml
 ```
@@ -157,6 +162,7 @@ Potential improvements for the project:
 This Certificate Expiration Tracker demonstrates how to use Ansible for Windows server automation and certificate management. It's a practical example of using Infrastructure as Code for security and compliance monitoring.
 
 The project showcases several important skills:
+
 - Windows server automation with Ansible
 - Date manipulation with Jinja2 filters
 - Error handling and input validation

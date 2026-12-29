@@ -1,111 +1,69 @@
 import Image from "next/image";
-import { SOCIALS } from "../data/socials";
-import { SocialLink } from "@/components/social-link";
-import { allBlogs } from "contentlayer/generated";
-import { BlogListItem } from "@/components/blog/blog-list-item";
-import React from "react";
 import Link from "next/link";
-import { LINKS } from "@/data/links";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { ArrowRight, Download } from "lucide-react";
+import { allBlogs } from "contentlayer/generated";
+import { PostList } from "@/components/post-list";
+import { ProjectList } from "@/components/project-list";
+import { Results } from "@/components/results";
+import { Section } from "@/components/section";
+import { CERTIFICATIONS } from "@/data/certifications";
+import { EXPERIENCE } from "@/data/experience";
+import { PROJECTS } from "@/data/projects";
+import { siteMetadata } from "@/data/siteMetadata";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteMetadata.title,
+  jobTitle: siteMetadata.role,
+  description: siteMetadata.description,
+  url: siteMetadata.siteUrl,
+  image: `${siteMetadata.siteUrl}/_static/ghassenpic.jpg`,
+  worksFor: { "@type": "Organization", name: "Mantu" },
+  sameAs: [siteMetadata.linkedin, siteMetadata.github],
+};
 
 export default function Home() {
-  // Only include actual Blog posts, exclude drafts and future-published items
-  const blogs = allBlogs
-    .filter((b) =>
-      // include only items explicitly marked as blog via frontmatter
-      (b.category && String(b.category).toLowerCase() === "blog") &&
-      // exclude drafts when present
-      (!("draft" in b) || !b.draft) &&
-      // exclude future posts
-      new Date(b.publishedAt).getTime() <= Date.now()
-    )
-    .sort(
-      (a, b) =>
-        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-    )
-    .slice(0, 2);
-
   return (
-    <div className="space-y-12">
-      <section className="space-y-6">
-        <div className="flex items-center gap-6">
-          <Image
-            src="/_static/ghassenpic.jpg"
-            width={120}
-            height={120}
-             alt="Ghassen Moalla"
-            className="rounded-2xl transition-all duration-300 hover:scale-105"
-            priority
-          />
-          <div className="flex-1 space-y-4">
-             <h1 className="text-2xl font-bold">Ghassen Moalla</h1>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      />
 
-            <div className="flex items-center gap-4">
-              {SOCIALS.map((social) => (
-                <SocialLink
-                  key={social.label}
-                  aria-label={`Follow on ${social.label}`}
-                  href={social.href}
-                  icon={social.icon}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                />
-              ))}
-            </div>
+      <section className="grid gap-8 pb-14 pt-6 md:grid-cols-[1fr_auto] md:items-end md:gap-12 md:pt-14">
+        <div className="order-2 md:order-1">
+          <h1 className="max-w-[17ch] [text-wrap:balance] text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            Ghassen Moalla builds Azure platforms and keeps them running.
+          </h1>
+          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
+            I&apos;m a DevOps &amp; Cloud Engineer at Mantu, an international
+            consulting group, based in Tunis. I work with Kubernetes, Terraform
+            and CI/CD in production, and lately on giving AI assistants safe
+            access to company systems.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href={siteMetadata.resume} className="button">
+              Resume (PDF)
+            </a>
+            <a href={`mailto:${siteMetadata.email}`} className="link">
+              Email me
+            </a>
+            <a href={siteMetadata.linkedin} className="link">
+              LinkedIn
+            </a>
           </div>
         </div>
+        <Image
+          src="/_static/ghassenpic.jpg"
+          width={220}
+          height={220}
+          alt="Ghassen Moalla"
+          className="order-1 h-28 w-28 rounded-2xl object-cover object-[60%_10%] md:order-2 md:h-52 md:w-52"
+          priority
+        />
+      </section>
 
-        <div className="space-y-4 text-muted-foreground leading-relaxed">
-          <p>
-             I&apos;m a Platform Engineer at Mantu, specializing in cloud infrastructure,
-             DevOps practices, and automation using Azure, Terraform, and other modern
-             cloud technologies.
-          </p>
-          <p>
-             With extensive experience in Azure DevOps, I&apos;ve implemented robust CI/CD pipelines,
-             automated infrastructure deployment, and optimized cloud resources. I&apos;ve successfully
-             managed and automated the deployment of over 20 Azure services, significantly
-             improving deployment efficiency and reliability.
-          </p>
-          <p>
-            I&apos;m a{" "}
-            <Link
-              href="/certifications"
-              className="font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors"
-            >
-              Microsoft Certified DevOps Engineer Expert (AZ-400)
-            </Link>
-            .
-          </p>
-          <p>
-            If you have an exciting project or role that aligns with my
-            expertise, please reach out at{" "}
-            <a
-               href="mailto:moallaghassen1@gmail.com"
-              className="font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors"
-            >
-               moallaghassen1@gmail.com
-            </a>{" "}
-            or through any of my social channels.
-          </p>
-        </div>
-
-        <div className="flex gap-3">
-          <Button variant="outline" asChild>
-            <a href="/_static/Ghassen_Moalla_Resume.pdf" target="_blank" rel="noopener noreferrer">
-              <Download className="h-4 w-4 mr-2" />
-              Resume
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
-            <Link href="/projects">
-              View Projects
-              <ArrowRight className="h-4 w-4 ml-2" />
-            </Link>
-          </Button>
-        </div>
-
+      <Section title="In 40 seconds">
         <video
           controls
           playsInline
@@ -118,29 +76,88 @@ export default function Home() {
         >
           <source src="/_static/intro/intro.mp4" type="video/mp4" />
         </video>
-      </section>
+      </Section>
 
-      <Separator />
+      <Section title="Results at Mantu">
+        <Results />
+      </Section>
 
-      <section className="space-y-2">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Latest Posts
-          </h2>
-          <Button variant="ghost" asChild>
-              <Link href="/blog">
-              View all posts
-              <ArrowRight className="h-4 w-4 ml-2" />
-            </Link>
-          </Button>
-        </div>
+      <Section title="Selected work" href="/projects" linkText="All projects">
+        <ProjectList projects={PROJECTS.filter((p) => p.featured)} />
+      </Section>
 
-        <div className="max-w-4xl divide-y divide-border/40">
-          {blogs.map((blog) => (
-            <BlogListItem key={blog.slug} blog={blog} />
+      <Section title="Experience">
+        <ol className="divide-y">
+          {EXPERIENCE.map((job) => (
+            <li
+              key={job.period}
+              className="grid gap-1 py-6 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-6"
+            >
+              <p className="text-muted-foreground">{job.period}</p>
+              <div>
+                <h3 className="font-bold">
+                  {job.role}, {job.company}
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">
+                  {job.summary}
+                </p>
+              </div>
+            </li>
           ))}
-        </div>
-      </section>
-    </div>
+        </ol>
+        <p className="mt-6 border-t pt-6 leading-relaxed text-muted-foreground">
+          Engineering degree in IT Architecture and Cloud Computing from ESPRIT,
+          after a bachelor&apos;s in ICT from ENET&apos;Com. I work in English
+          and French; Arabic is my first language.
+        </p>
+      </Section>
+
+      <Section
+        title="Certifications"
+        href="/certifications"
+        linkText="See the certificates"
+      >
+        <ul className="divide-y">
+          {CERTIFICATIONS.map((cert) => (
+            <li
+              key={cert.code}
+              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 first:pt-0 last:pb-0"
+            >
+              <span>
+                <span className="font-bold">{cert.title}</span>
+                <span className="text-muted-foreground">
+                  , {cert.issuer} {cert.code}
+                </span>
+              </span>
+              <a
+                href={cert.url}
+                className="link"
+                aria-label={`Verify ${cert.title}`}
+              >
+                Verify
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Writing">
+        <PostList posts={allBlogs} />
+      </Section>
+
+      <Section title="Contact">
+        <p className="max-w-[50ch] text-xl leading-relaxed">
+          Working on something that has to stay up? Write to me at{" "}
+          <a href={`mailto:${siteMetadata.email}`} className="link">
+            {siteMetadata.email}
+          </a>{" "}
+          or{" "}
+          <Link href={siteMetadata.linkedin} className="link">
+            on LinkedIn
+          </Link>
+          .
+        </p>
+      </Section>
+    </>
   );
 }

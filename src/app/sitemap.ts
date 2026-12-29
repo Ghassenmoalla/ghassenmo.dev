@@ -1,20 +1,18 @@
-import { MetadataRoute } from "next";
-import { allBlogs, Blog } from "contentlayer/generated";
+import type { MetadataRoute } from "next";
+import { allBlogs } from "contentlayer/generated";
+import { PROJECTS } from "@/data/projects";
 import { siteMetadata } from "@/data/siteMetadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = siteMetadata.siteUrl;
-
-  const undraftedBlogs = allBlogs.filter((blog) => !blog.draft);
-  const blogRoutes = undraftedBlogs.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: post.publishedAt,
-  }));
-
-  const routes = ["", "blog", "projects"].map((route) => ({
-    url: `${siteUrl}/${route}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-
-  return [...routes, ...blogRoutes];
+  const url = (path: string) => `${siteMetadata.siteUrl}${path}`;
+  return [
+    ...["", "/projects", "/certifications", "/blog"].map((p) => ({
+      url: url(p),
+    })),
+    ...PROJECTS.map(({ slug }) => ({ url: url(`/projects/${slug}`) })),
+    ...allBlogs.map((post) => ({
+      url: url(`/blog/${post.slug}`),
+      lastModified: post.publishedAt,
+    })),
+  ];
 }

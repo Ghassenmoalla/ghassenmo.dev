@@ -1,35 +1,33 @@
+import type { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
-import { Metadata } from "next";
 
-interface OwnProps {
+type PageMetadata = {
   title: string;
-  description?: string;
-  image?: string;
-  [key: string]: any;
-}
+  description: string;
+  path: string;
+  publishedTime?: string;
+};
 
 export function generatePageMetadata({
   title,
   description,
-  image,
-  ...rest
-}: OwnProps): Metadata {
+  path,
+  publishedTime,
+}: PageMetadata): Metadata {
+  const shared = { title, description, images: ["/opengraph-image"] };
   return {
     title,
+    description,
+    alternates: { canonical: path },
     openGraph: {
-      title: `${title} | ${siteMetadata.title}`,
-      description: description || siteMetadata.description,
-      url: "./",
+      ...shared,
+      url: path,
       siteName: siteMetadata.title,
-      images: image ? [image] : [siteMetadata.socialBanner],
       locale: "en_US",
-      type: "website",
+      ...(publishedTime
+        ? { type: "article", publishedTime }
+        : { type: "website" }),
     },
-    twitter: {
-      title: `${title} | ${siteMetadata.title}`,
-      card: "summary_large_image",
-      images: image ? [image] : [siteMetadata.socialBanner],
-    },
-    ...rest,
+    twitter: { ...shared, card: "summary_large_image" },
   };
 }

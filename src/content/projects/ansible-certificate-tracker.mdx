@@ -1,26 +1,27 @@
 ---
-title: "Ansible Certificate Tracker"
-description: "Automate SSL certificate monitoring on Windows servers using Ansible and community.windows collection. Track expiration dates, generate reports, and integrate with monitoring pipelines."
+title: "Certificate expiry tracker for Windows servers"
+description: "An Ansible playbook that lists expired certificates and those due within two weeks."
 ---
 
 Managing SSL certificates across multiple Windows servers can be challenging. This project provides an automated solution using Ansible to track certificate expiration, preventing unexpected service disruptions.
 
-### Project Overview
+## Project Overview
 
 The Ansible Certificate Tracker is a playbook designed to:
+
 - Automatically scan Windows servers for SSL certificates.
 - Identify expired and soon-to-expire certificates.
 - Generate detailed reports for monitoring and compliance.
 - Integrate with existing monitoring pipelines.
 
-### Technology Stack
+## Technology Stack
 
 - Ansible
 - `community.windows` collection
 - Windows Server
 - Jinja2 filters for date manipulation
 
-### Implementation Steps
+## Implementation Steps
 
 The core of the project is an Ansible playbook that performs the certificate tracking. Here are the main steps:
 
@@ -29,13 +30,14 @@ The playbook uses the `community.windows.win_certificate_info` module to gather 
 
 **2. Expiration Detection:**
 Using Jinja2 filters, the playbook identifies two groups of certificates:
+
 - **Expired certificates:** Certificates whose expiration date is in the past.
 - **Soon-to-expire certificates:** Certificates expiring within the next two weeks.
 
 **3. Report Generation:**
 The playbook generates reports that list the expired and soon-to-expire certificates, including details like the person it's issued to and the number of days left.
 
-### Ansible Playbook
+## Ansible Playbook
 
 Here is the complete Ansible playbook for the certificate tracker:
 
@@ -64,12 +66,12 @@ Here is the complete Ansible playbook for the certificate tracker:
             }]
           }}
       loop: "{{ my_certs.certificates }}"
-      when: 
+      when:
         - my_certs is defined
         - my_certs.certificates is defined
         - (item.valid_to_iso8601 | to_datetime(format='%Y-%m-%dT%H:%M:%SZ')).timestamp() <= (now().timestamp())
       loop_control:
-        label: "{{ item.issued_to }} - {{ item.valid_to_iso8601 }} - {{ item.thumbprint }}"      
+        label: "{{ item.issued_to }} - {{ item.valid_to_iso8601 }} - {{ item.thumbprint }}"
 
     - name: Identify Certificates Expiring Shortly (Within Two Weeks)
       ansible.builtin.set_fact:
@@ -103,9 +105,10 @@ Here is the complete Ansible playbook for the certificate tracker:
       when: certificates_toexpire is defined and certificates_toexpire | length > 0
 ```
 
-### Integration
+## Integration
 
 This playbook can be integrated into your monitoring pipeline in several ways:
+
 - **Scheduled Execution**: Run via cron or scheduled tasks.
 - **CI/CD Integration**: Include in your infrastructure validation pipeline.
 - **Monitoring Integration**: Export results to monitoring systems like Grafana.

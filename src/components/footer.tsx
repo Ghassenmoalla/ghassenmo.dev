@@ -1,57 +1,28 @@
-"use client";
 import { siteMetadata } from "@/data/siteMetadata";
-import { SOCIALS } from "@/data/socials";
-import { SocialLink } from "./social-link";
-import { usePathname } from "next/navigation";
-import { Separator } from "@/components/ui/separator";
 
 export function Footer() {
-  const pathname = usePathname();
-  const isHomePage = pathname === "/";
-
   return (
-    <footer className="mt-16 space-y-6">
-      <Separator />
-
-      <div className="flex flex-col items-center space-y-4 text-center">
-        {!isHomePage && (
-          <div className="flex space-x-4">
-            {SOCIALS.map((social) => (
-              <SocialLink
-                key={social.label}
-                aria-label={`Follow on ${social.label}`}
-                href={social.href}
-                icon={social.icon}
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              />
-            ))}
-          </div>
-        )}
-
-        <div className="space-y-2 text-sm text-muted-foreground">
-          <p>
-            © {new Date().getFullYear()}{" "}
-            <a
-              href={siteMetadata.siteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-            >
-              Ghassen Moalla
-            </a>
-            . All rights reserved.
-          </p>
-
-          <a
-            href={siteMetadata.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block hover:text-foreground transition-colors underline underline-offset-4"
-          >
-            View source code
+    <footer className="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t py-8 text-muted-foreground">
+      <p>
+        © {new Date().getFullYear()} {siteMetadata.title}
+      </p>
+      <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        <li>
+          <a href={siteMetadata.linkedin} className="hover:text-foreground">
+            LinkedIn
           </a>
-        </div>
-      </div>
+        </li>
+        <li>
+          <a href={siteMetadata.github} className="hover:text-foreground">
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href={siteMetadata.repo} className="hover:text-foreground">
+            Source code
+          </a>
+        </li>
+      </ul>
     </footer>
   );
 }

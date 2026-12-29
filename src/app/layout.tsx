@@ -1,55 +1,41 @@
 import "./global.css";
-import type { Metadata } from "next";
-import { cn } from "@/lib/utils";
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { TailwindIndicator } from "@/components/tailwind-indicator";
-import { Space_Grotesk } from "next/font/google";
 import { siteMetadata } from "@/data/siteMetadata";
-import Head from "./head";
 import { ENV } from "@/lib/env";
-import { GoogleAnalytics } from "@next/third-parties/google";
-import { Toaster } from 'sonner';
 
-const space_grotesk = Space_Grotesk({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-space-grotesk",
 });
 
+const title = `${siteMetadata.title}, ${siteMetadata.role}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
-  title: {
-    default: siteMetadata.title,
-    template: `%s | ${siteMetadata.title}`,
-  },
+  title: { default: title, template: `%s | ${siteMetadata.title}` },
   description: siteMetadata.description,
   openGraph: {
-    title: siteMetadata.title,
+    title,
     description: siteMetadata.description,
-    url: "./",
+    url: "/",
     siteName: siteMetadata.title,
-    images: [siteMetadata.socialBanner],
     locale: "en_US",
     type: "website",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  twitter: {
-    title: siteMetadata.title,
-    card: "summary_large_image",
-    images: [siteMetadata.socialBanner],
-  },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
+  ],
 };
 
 export default function RootLayout({
@@ -58,29 +44,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <Head />
-      <body
-        className={cn(
-          "mx-auto min-h-screen max-w-3xl antialiased dark:bg-zinc-950 dark:text-gray-100",
-          space_grotesk.className,
-        )}
-      >
+    <html lang="en" className={spaceGrotesk.variable} suppressHydrationWarning>
+      <body className="min-h-screen font-sans antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark" // default to dark mode, can be light, dark, system
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <main className="mx-4  px-2 md:px-0 lg:mx-auto flex flex-col justify-between min-h-screen">
+          <a
+            href="#content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-background focus:p-2"
+          >
+            Skip to content
+          </a>
+          <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-5 sm:px-8">
             <Header />
-            {children}
+            <main id="content" className="flex-1">
+              {children}
+            </main>
             <Footer />
-            <Toaster position="top-right" richColors />
-          </main>
-          <TailwindIndicator />
+          </div>
         </ThemeProvider>
-        <GoogleAnalytics gaId={ENV.GOOGLE_ANALYTICS_ID} />
+        {ENV.GOOGLE_ANALYTICS_ID && (
+          <GoogleAnalytics gaId={ENV.GOOGLE_ANALYTICS_ID} />
+        )}
       </body>
     </html>
   );

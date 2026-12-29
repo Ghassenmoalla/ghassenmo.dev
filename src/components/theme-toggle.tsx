@@ -1,41 +1,19 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { MoonIcon, SunIcon } from "./icons";
-import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
 
-export function ThemeToggler() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
-
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => {
-        if (theme === "dark") {
-          setTheme("light");
-          return;
-        }
-        setTheme("dark");
-      }}
-      className="h-9 w-9 px-0"
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="-mr-2 rounded-md p-2 text-muted-foreground hover:text-foreground"
+      aria-label="Switch between light and dark theme"
     >
-      {theme === "dark" ? (
-        <SunIcon height={18} width={18} />
-      ) : (
-        <MoonIcon height={18} width={18} />
-      )}
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+      <Sun className="hidden h-5 w-5 dark:block" aria-hidden />
+      <Moon className="h-5 w-5 dark:hidden" aria-hidden />
+    </button>
   );
 }
