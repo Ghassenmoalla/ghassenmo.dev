@@ -38,8 +38,10 @@ export default function Certifications() {
               <p className="mt-4">
                 <a
                   href={cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="link"
-                  aria-label={`Verify ${cert.title}`}
+                  aria-label={`Verify ${cert.title} (opens in a new tab)`}
                 >
                   Verify
                 </a>
