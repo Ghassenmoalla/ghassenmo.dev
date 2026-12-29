@@ -17,7 +17,7 @@ const person = {
   jobTitle: siteMetadata.role,
   description: siteMetadata.description,
   url: siteMetadata.siteUrl,
-  image: `${siteMetadata.siteUrl}/_static/ghassenpic.jpg`,
+  image: `${siteMetadata.siteUrl}/_static/ghassen-moalla.jpg`,
   worksFor: { "@type": "Organization", name: "Mantu" },
   sameAs: [siteMetadata.linkedin, siteMetadata.github],
 };
@@ -54,11 +54,11 @@ export default function Home() {
           </div>
         </div>
         <Image
-          src="/_static/ghassenpic.jpg"
+          src="/_static/ghassen-moalla.jpg"
           width={220}
           height={220}
           alt="Ghassen Moalla"
-          className="order-1 h-28 w-28 rounded-2xl object-cover object-[60%_10%] md:order-2 md:h-52 md:w-52"
+          className="order-1 h-28 w-28 rounded-2xl object-cover md:order-2 md:h-52 md:w-52"
           priority
         />
       </section>
