@@ -28,7 +28,7 @@ const computedFields: ComputedFields = {
 
 export const Blog = defineDocumentType(() => ({
   name: "Blog",
-  filePathPattern: `**/*.mdx`,
+  filePathPattern: `*.mdx`,
   contentType: "mdx",
   fields: {
     title: {
@@ -94,7 +94,6 @@ export default makeSource({
         {
           theme: "one-dark-pro",
           keepBackground: false,
-     
 
           onVisitHighlightedLine(node: LineElement) {
             if (

@@ -1,45 +1,24 @@
-import { Suspense } from "react";
-import { AnimatedBlogList } from "@/components/blog/animated-blog-list";
 import { allBlogs } from "contentlayer/generated";
+import { PageHeader } from "@/components/page-header";
+import { PostList } from "@/components/post-list";
 import { generatePageMetadata } from "../seo";
 
 export const metadata = generatePageMetadata({
-  title: "Blog",
-  description: "Technical writing on DevOps, Cloud, and secure deployments.",
+  title: "Writing",
+  description:
+    "Guides by Ghassen Moalla on Azure, CI/CD, Ansible and secure deployments.",
+  path: "/blog",
 });
 
-export default async function Blog() {
-  // Show only the Dependency-Track article
-  const blogs = allBlogs.sort((a, b) =>
-    new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-  );
-
-  const dependencyPost = blogs.find(
-    (b) => b.slug === "dependency-track-azure" || b.title.includes("Dependency-Track"),
-  );
-
-  const posts = dependencyPost ? [dependencyPost] : [];
-
+export default function Blog() {
   return (
-    <div className="space-y-10 md:space-y-12">
-      <section className="space-y-8 md:space-y-10">
-        <div className="space-y-5 md:space-y-6">
-          <div className="space-y-2 md:space-y-3">
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight">
-              Blog
-            </h1>
-            <p className="text-muted-foreground max-w-3xl text-sm md:text-base">
-              Selected technical write-ups and guides.
-            </p>
-          </div>
-        </div>
-
-        <div className="max-w-5xl">
-          <Suspense fallback={<div>Loading...</div>}>
-            <AnimatedBlogList posts={posts} />
-          </Suspense>
-        </div>
-      </section>
-    </div>
+    <>
+      <PageHeader title="Writing">
+        <p>Guides to things I have set up on Azure and with Ansible.</p>
+      </PageHeader>
+      <div className="border-t pt-10">
+        <PostList posts={allBlogs} heading="h2" />
+      </div>
+    </>
   );
 }

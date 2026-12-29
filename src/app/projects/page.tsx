@@ -1,26 +1,24 @@
+import { PageHeader } from "@/components/page-header";
+import { ProjectList } from "@/components/project-list";
+import { PROJECTS } from "@/data/projects";
 import { generatePageMetadata } from "../seo";
-import { AnimatedProjectsList } from "../../components/animated-projects-list";
-import React from "react";
-import { WEB_APPS } from "@/data/projects";
-import { Separator } from "@/components/ui/separator";
 
 export const metadata = generatePageMetadata({
   title: "Projects",
   description:
-    "Selected DevOps and Cloud projects showcasing Infrastructure as Code, CI/CD pipelines, automation, and platform engineering work.",
+    "Cloud and DevOps projects by Ghassen Moalla: Kubernetes, Terraform, CI/CD, Ansible and API gateways on Azure.",
+  path: "/projects",
 });
 
 export default function Projects() {
   return (
-    <div className="space-y-10">
-      <div className="space-y-16">
-        <section className="space-y-8">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            DevOps & Cloud Projects
-          </h2>
-          <AnimatedProjectsList projects={WEB_APPS} type="web-apps" />
-        </section>
+    <>
+      <PageHeader title="Projects">
+        <p>Work from Mantu first, then smaller things I built to learn.</p>
+      </PageHeader>
+      <div className="border-t pt-10">
+        <ProjectList projects={PROJECTS} heading="h2" />
       </div>
-    </div>
+    </>
   );
 }

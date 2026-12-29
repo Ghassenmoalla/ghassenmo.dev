@@ -1,0 +1,21 @@
+---
+title: "MCP gateway between AI assistants and an ERP"
+description: "Lets assistants such as Claude and Dust query the company ERP through single sign-on, without ever holding ERP credentials."
+---
+
+## The problem
+
+AI assistants needed to work with data in Mantu's ERP. Handing them ERP credentials was not an option.
+
+## What I built
+
+A gateway that speaks the Model Context Protocol (MCP) and sits between the assistants and the ERP.
+
+- **Azure API Management** is the single entry point. It applies rate limits.
+- **Entra ID** signs people in with their normal company account.
+- **OAuth 2.0 token exchange** (the on-behalf-of flow) turns that sign-in into a token for the ERP, so requests run as the person asking.
+- **Infrastructure as code** deploys the whole setup, and monitoring covers it in production.
+
+## The result
+
+The gateway is live and I run it. Assistants can reach the ERP, and no ERP credentials are shared with the AI.

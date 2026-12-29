@@ -1,58 +1,24 @@
 ---
-title: "Terraform Module Refactoring: Azure Application Insights Web Tests"
-description: "Eliminated production infrastructure risks by refactoring a Terraform module from unstable count-based to stable for_each iteration, preventing unintended resource recreation and reducing outage potential."
+title: "A Terraform module that stopped recreating resources"
+description: "Reordering a list used to destroy and rebuild production web tests. Moving from count to for_each fixed it."
 ---
 
-## Infrastructure Stability Refactoring
+## The problem
 
-**Problem Solved**: A production Terraform module managing Azure Application Insights web tests suffered from unintended infrastructure recreation, causing potential service outages when configuration lists were reordered.
+A production Terraform module managed Azure Application Insights web tests with `count`. Terraform then identifies each resource by its position in a list. Add, remove or reorder one item and every resource after it is destroyed and created again.
 
-**Root Cause**: The module used `count` for resource iteration, where resources were identified by their position in a list. Any change to list order (adding/removing items, reordering) triggered destroy-and-recreate operations for all subsequent resources.
+## The fix
 
-## Solution Implemented
+I moved the module to `for_each` over a map, so each resource is identified by a key that doesn't change.
 
-**Refactoring Approach**:
-- Migrated from `count` to `for_each` with stable map keys
-- Redesigned input variables from lists to maps for consistent resource identity
-- Map keys became the single source of truth for resource naming and referencing
+|           | Before                      | After                  |
+| --------- | --------------------------- | ---------------------- |
+| Input     | `list(object)`              | `map(object)`          |
+| Iteration | `count = length(var.items)` | `for_each = var.items` |
+| Identity  | Position in the list        | Map key                |
 
-**Key Changes**:
-- Input variables: `list(object)` → `map(object)`
-- Resource iteration: `count = length(var.items)` → `for_each = var.items`
-- Resource naming: Index-based → Key-based identifiers
+The change covered the web tests, alert rules, action groups, input validation and outputs. Because it breaks existing callers, it shipped as a major version with a migration guide and rewritten documentation.
 
-## Impact & Results
+## The result
 
-**Infrastructure Stability**:
-- Eliminated unexpected resource recreation during configuration updates
-- Reduced production outage risk from infrastructure changes
-- Enabled safe, predictable Terraform deployments
-
-**Operational Benefits**:
-- Simplified web test management and modifications
-- Improved deployment reliability and confidence
-- Enhanced infrastructure change management processes
-
-## Technologies & Tools
-
-- **Terraform**: Infrastructure as Code framework
-- **Azure Application Insights**: Web test monitoring service
-- **Azure Cloud**: Target infrastructure platform
-- **Git**: Version control for module and documentation
-- **Semantic Versioning**: Module release management
-
-## Project Scope
-
-**Module Components Refactored**:
-- Web test resources and configurations
-- Alert rules and action groups
-- Input validation and type constraints
-- Output structures and data flow
-
-**Supporting Work**:
-- Complete documentation rewrite
-- Usage examples and migration guides
-- Comprehensive testing strategy
-- Major version release with breaking change communication
-
-This project demonstrates expertise in Terraform best practices, infrastructure stability engineering, and production risk mitigation through thoughtful module design and refactoring.
+Editing the configuration no longer recreates unrelated resources, so a small change can't take monitoring down with it.

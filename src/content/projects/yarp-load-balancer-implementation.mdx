@@ -1,4 +1,17 @@
 ---
-title: "YARP Load Balancer Implementation"
-description: "Implemented YARP as a proof-of-concept load balancer, achieving 19% increase in load balancing efficiency and reducing response times by 40ms."
+title: "Replacing IIS request routing with YARP"
+description: "A proof of concept that made load balancing 19% more efficient and cut response time by 40 ms."
 ---
+
+## The question
+
+Mantu balanced traffic with Application Request Routing (ARR), an IIS module. For my final-year project I tested whether YARP, Microsoft's .NET reverse proxy, could take its place and reduce the reliance on IIS.
+
+## What I did
+
+I built a proof of concept with YARP in front of the backend services and compared it with the ARR setup.
+
+## The result
+
+- Load balancing was 19% more efficient.
+- Response time dropped by 40 ms.

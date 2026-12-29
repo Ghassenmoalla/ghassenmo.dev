@@ -1,16 +1,12 @@
 export const siteMetadata = {
   title: "Ghassen Moalla",
-  author: "Ghassen Moalla",
-  siteUrl: "https://ghassen-moalla.dev",
-  socialBanner: "/_static/default-og-card.png",
+  role: "DevOps & Cloud Engineer",
+  siteUrl: "https://www.ghassenmoalla.dev",
   description:
-    "Ghassen Moalla - Platform Engineer @ Mantu | Cloud and DevOps Engineer with expertise in Azure DevOps, Terraform, and cloud automation",
-  keywords: [
-    `Ghassen Moalla, Platform Engineer, Cloud Engineer, DevOps Engineer, Azure DevOps, Terraform, CI/CD, Cloud Architecture, Infrastructure as Code`,
-  ],
-  social: {
-    email: "moallaghassen1@gmail.com",
-    linkedinLink: `https://www.linkedin.com/in/ghassenmoalla`,
-  },
-  repo: `https://github.com/ghassenmoalla`,
+    "Ghassen Moalla is a DevOps & Cloud Engineer at Mantu in Tunis, working on Azure, Kubernetes, Terraform and CI/CD.",
+  email: "moallaghassen1@gmail.com",
+  linkedin: "https://www.linkedin.com/in/ghassenmoalla",
+  github: "https://github.com/Ghassenmoalla",
+  repo: "https://github.com/Ghassenmoalla/ghassenmo.dev",
+  resume: "/_static/Ghassen_Moalla_Resume.pdf",
 };

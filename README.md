@@ -1,49 +1,22 @@
 # ghassenmoalla.dev
 
-This is my personal website and blog built using:
+My portfolio, built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/) and [Contentlayer](https://contentlayer.dev/), and deployed on [Vercel](https://vercel.com/).
 
-- Framework : [Next.js](https://nextjs.org/)
-- Styling : [Tailwind CSS](https://tailwindcss.com/)
-- Markdown : [MDX](https://mdxjs.com/) and [Contentlayer](https://contentlayer.dev/)
-- Deployment: [Vercel](https://vercel.com/)
-- AI Bot : [OpenAI](https://openai.com/), [LangChain](https://langchain.com/), [Qdrant](https://qdrant.tech/)
-
-## Running Locally
-
-This application requires Node.js v16.13+.
+## Run it locally
 
 ```bash
-git clone https://github.com/ghassenmoalla/ghassenmoalla.dev
-cd ghassenmoalla.dev
 pnpm install
 pnpm dev
 ```
 
-## Generate embeddings
+## Where things are
 
-To generate embeddings for the blog posts, run the following command:
+- `src/data`: projects, certifications, experience and site details
+- `src/content`: articles, with project write-ups in `projects/`
+- `public/_static/Ghassen_Moalla_Resume.pdf`: the resume
 
-```bash
-pnpm run gen:embeddings
-```
+To add a project, add an entry to `src/data/projects.ts` and a matching `.mdx` file in `src/content/projects`.
 
-## Templating Project
+## Credit
 
-If you want to use this project code as your own portfolio , you can go ahead. Please give me credit by mentioning original repo link somewhere in README.
-
-**Note**: The source for this site was not created to be a template or theme, but for my own use so it may not fit your needs. Feel free to tweak as per your need.
-
-## Author
-
-- Website: https://ghassenmoalla.dev/
-- X: [@GhassenMoalla](https://x.com/GhassenMoalla)
-- Github: [@ghassenmoalla](https://github.com/ghassenmoalla)
-- LinkedIn: [@ghassenmoalla](https://linkedin.com/in/ghassenmoalla)
-
-Give a ⭐️ if you like the project!
-
-## License
-
-Copyright © 2025 [Ghassen Moalla](https://github.com/ghassenmoalla).<br />
-
-This project is [MIT](https://github.com/ghassenmoalla/ghassenmoalla.dev/blob/master/LICENSE) licensed.
+Originally based on [adarsha.dev](https://github.com/adarshaacharya/adarsha.dev) by Adarsha Acharya.

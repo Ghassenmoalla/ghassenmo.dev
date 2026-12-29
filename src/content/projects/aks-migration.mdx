@@ -1,0 +1,18 @@
+---
+title: "Moving 30+ microservices to Kubernetes"
+description: "Migrated more than 30 services to AKS, packaged with Helm and deployed from Git with Argo CD."
+---
+
+## The task
+
+Move more than 30 microservices at Mantu to Azure Kubernetes Service (AKS), with high availability.
+
+## How it works
+
+- **Helm** packages each service.
+- **Argo CD** compares the cluster with Git and applies the difference. Git is the record of what should be running.
+- **Prometheus, Grafana and OpenTelemetry** show how services behave once they are live.
+
+## The result
+
+More than 30 services now run on AKS. Alongside the wider monitoring work, time to recover from an incident fell from 90 to 45 minutes, and we reached a 99.9% SLA.
