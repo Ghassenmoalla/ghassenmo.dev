@@ -8,7 +8,13 @@ export function Footer() {
       </p>
       <ul className="flex flex-wrap gap-x-6 gap-y-2">
         <li>
-          <a href={siteMetadata.linkedin} className="hover:text-foreground">
+          <a
+            href={siteMetadata.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn (opens in a new tab)"
+            className="hover:text-foreground"
+          >
             LinkedIn
           </a>
         </li>

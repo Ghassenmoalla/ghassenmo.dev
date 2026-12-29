@@ -48,7 +48,13 @@ export default function Home() {
             <a href={`mailto:${siteMetadata.email}`} className="link">
               Email me
             </a>
-            <a href={siteMetadata.linkedin} className="link">
+            <a
+              href={siteMetadata.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn (opens in a new tab)"
+              className="link"
+            >
               LinkedIn
             </a>
           </div>
@@ -183,7 +189,13 @@ export default function Home() {
             {siteMetadata.email}
           </a>{" "}
           or{" "}
-          <Link href={siteMetadata.linkedin} className="link">
+          <Link
+            href={siteMetadata.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="on LinkedIn (opens in a new tab)"
+            className="link"
+          >
             on LinkedIn
           </Link>
           .
